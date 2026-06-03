@@ -31,6 +31,12 @@ RUN=1
 
 declare -A memory
 
+
+# Put the amount of memory needed to run the experiments
+# (NUMBER_OF_GIGS * 2^30) / (88 + 16)
+# Take around 90% of the resulting value
+# to account for other virtual machine memory usage.
+# The following will take around 110GB:
 memory[1]=1032444062
 
 THREADS=2
