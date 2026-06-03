@@ -13,7 +13,7 @@ Ensure dotnet is installed.
 
 # Experiments
 
-## How to run experiments
+## How to run
 
 - Make threaded patched Inpla from `experiments` or `memory` branch:
 
@@ -27,9 +27,9 @@ make -C inpla thread
 
 - Run `./scripts/run_experiments.sh $PATH_TO_INPLA $MAX_THREADS $NUMBER_OF_RUNS $(bfs|tc|sssp)` to run all experiments in `./experiments_$(bfs|tc|sssp)/` directory and collect the results OR run the experiments yourself: `./inpla/inpla -f ./experiments_bfs/bcspwr10.in -t 4 -Xms 22 -Xmt 0 > ./my_4threaded_result.txt`
 
-- `./scripts/run_experiments_bybyte.sh` may be used in combination with Lamagraph/inpla's `memory` branch to use equal amounts of memory for each matrix and number of threads specified. You will have to calculate memory required for running on a single thread ahead of time (see lines 35-40 in `./scripts/run_experiment_bybyte.sh`).
+- `./scripts/run_experiments_bybyte.sh` may be used in combination with [Lamagraph/inpla](https://github.com/Lamagraph/inpla)'s `memory` branch to use equal amounts of memory for each matrix and number of threads specified. You will have to calculate memory required for running on a single thread ahead of time (see lines 35-40 in `./scripts/run_experiment_bybyte.sh`)
 
-- In `experiments` Lamagraph/inpla, use `-Xmt 0` to disable geometric memory consumption. Use `-Xms 22` or greater to use more memory from the start. Note, that increasing the number of threads will multiply the amount of memory used, make sure to modify launching arguments accordingly.
+- In `experiments` [Lamagraph/inpla](https://github.com/Lamagraph/inpla), use `-Xmt 0` to disable geometric memory consumption. Use `-Xms 22` or greater to use more memory from the start. Note, that increasing the number of threads will multiply the amount of memory used, make sure to modify launching arguments accordingly
 
 - After `./scripts/run_experiments.sh` you can `./scripts/results_to_data.fsx $(bfs|tc|sssp)` to extract data on algorithm time and conversion time ready to be plotted
 
